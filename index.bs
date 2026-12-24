@@ -648,8 +648,9 @@ The [=LinearAccelerationSensor interface=] and [=GravitySensor interface=] are d
         y = 0;
         z = 0;
 
-        handleEvent(ev) {
-          this.timestamp = ev.timestamp;
+        handleEvent() {
+          if (!this.#linearAccelerationSensor.hasReading) return;
+          this.timestamp = this.#accelerometer.timestamp;
           this.x = this.#accelerometer.x - this.#linearAccelerationSensor.x;
           this.y = this.#accelerometer.y - this.#linearAccelerationSensor.y;
           this.z = this.#accelerometer.z - this.#linearAccelerationSensor.z;
@@ -661,15 +662,17 @@ The [=LinearAccelerationSensor interface=] and [=GravitySensor interface=] are d
         start() {
           this.#accelerometer.addEventListener("reading", this);
           this.#accelerometer.start();
+          this.#linearAccelerationSensor.start();
         }
 
         stop() {
           this.#accelerometer.removeEventListener("reading", this);
           this.#accelerometer.stop();
+          this.#linearAccelerationSensor.stop();
         }
     }
 
-    g = new GravitySensor();
+    const g = new GravitySensor();
     g.onreading = () => console.log(g.x, g.y, g.z);
     g.start();
     </pre>
