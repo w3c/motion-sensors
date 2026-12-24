@@ -413,27 +413,29 @@ with [=gyroscope=] readings.
 <div class="example">
     <pre highlight="js">
       class HighPassFilterData {
-        constructor(reading, cutoffFrequency) {
-          Object.assign(this, { x: reading.x, y: reading.y, z: reading.z });
+        constructor(cutoffFrequency) {
           this.cutoff = cutoffFrequency;
-          this.timestamp = reading.timestamp;
+          this.previous = null;
+          this.x = this.y = this.z = 0;
         }
 
-        update(reading) {
-          let dt = (reading.timestamp - this.timestamp) / 1000;
-          this.timestamp = reading.timestamp;
-
-          for (let i of ["x", "y", "z"]) {
-            let alpha = this.cutoff / (this.cutoff + dt);
-            this[i] = this[i] + alpha * (reading[i] - this[i]);
+        update({ x, y, z, timestamp }) {
+          const current = { x, y, z, timestamp };
+          if (this.previous !== null) {
+            const dt = (timestamp - this.previous.timestamp) / 1000;
+            const alpha = 1 / (1 + 2 * Math.PI * this.cutoff * dt);
+            for (const axis of ["x", "y", "z"]) {
+              this[axis] = alpha * (this[axis] + current[axis] - this.previous[axis]);
+            }
           }
+          this.previous = current;
         }
       };
 
       const gyro = new Gyroscope({ frequency: 20 });
               
-      // Remove drift with a  high pass filter.
-      const filter = new HighPassFilterData(gyro, 0.8);
+      // Remove drift with a high-pass filter.
+      const filter = new HighPassFilterData(0.8);
 
       gyro.onreading = () => {
         filter.update(gyro); // Pass latest values through filter.
