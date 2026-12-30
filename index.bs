@@ -470,7 +470,7 @@ there is enough vector length to project the <a>magnetic field</a> vector onto t
 Note, this will fail at the magnetic poles as the <a>magnetic field</a> vector will point mostly in
 the opposite direction as the [=gravity=] vector and generally be very unreliable.
 
-By taking the cross product between the the <a>magnetic field</a> vector and [=gravity=] vector
+By taking the cross product between the <a>magnetic field</a> vector and [=gravity=] vector
 (see [=Gravity Sensor=]), we get a vector which points East on the ground plane, using the right hand rule.
 
 Now if we take the cross product between the [=gravity=] vector and the newly found East vector, the resulting
