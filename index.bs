@@ -253,7 +253,7 @@ perform a single integration.
 
 f ≡ frequency
 
-∫cos(2π×ft)) = (1/(2π×f)) × sin(2π×ft)
+∫cos(2π×ft)×∂t = (1/(2π×f)) × sin(2π×ft)
 
 But be aware that integration turns noise into drift. As we see above, the integration gets a
 1/f outside, meaning that high frequency (f) noise disappears with integration, i.e. a noise
