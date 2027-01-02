@@ -175,7 +175,7 @@ Introduction {#intro}
 There are a handful of different motion sensors available in modern hardware such
 as phones.
 
-The motion sensors extends the Generic Sensor API [[GENERIC-SENSOR]] to expose
+The motion sensors extend the Generic Sensor API [[GENERIC-SENSOR]] to expose
 a class of low-level and fusion sensors. This document explains the relationship
 between these sensors.
 
